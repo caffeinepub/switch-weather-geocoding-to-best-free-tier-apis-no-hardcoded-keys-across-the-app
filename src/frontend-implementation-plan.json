@@ -1,0 +1,53 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Live Monitoring reliability and update footer branding",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Make Live Monitoring map + weather marker loading reliable with resilient partial-failure handling, clear error states, and retry/recovery actions.",
+      "acceptanceCriteria": [
+        "Navigating to /monitoring consistently renders the Leaflet map without a blank/empty map container when the Leaflet script and CSS load successfully.",
+        "If the Leaflet script fails to load, the page shows the existing 'Map Loading Error' state and does not remain stuck in a loading state.",
+        "Initial monitored cities (e.g., Jaipur/Delhi/Mumbai/Udaipur/Jodhpur/Kota) populate the sidebar and render corresponding markers when weather API calls succeed.",
+        "If some initial weather fetches fail, the page still renders the map and shows the successfully fetched locations; failures do not prevent successful locations from displaying.",
+        "If all initial weather fetches fail, show an actionable error message (in-page and/or toast) that indicates weather data could not be loaded and the user can retry via the refresh control.",
+        "The Refresh button updates weather data for all currently monitored locations and updates the 'Last updated' timestamp when at least one location refresh succeeds.",
+        "Searching for a city and pressing Enter or clicking the search button adds the city to monitoring when geocoding + weather fetch succeed, and shows a clear error message when the city cannot be found."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LiveMonitoringPage.tsx",
+          "operation": "modify",
+          "description": "Refactor Live Monitoring loading flow to be resilient: (1) split Leaflet map initialization from weather-loading so provider changes can refresh weather without re-initializing the map; (2) replace initial/refresh fetch Promise.all usage with per-location settled handling so partial failures still render successful locations; (3) add explicit weather load/refresh error state(s) shown in-page (e.g., Alert in sidebar) with a clear Retry/Refresh action; (4) ensure 'Last updated' only updates when at least one refresh succeeds; (5) when all initial weather fetches fail, show actionable error messaging and keep map visible; (6) improve map reliability by invalidating map size after mount and when UI layout changes (e.g., sidebar toggle) to avoid blank/empty map container scenarios while Leaflet loads successfully."
+        },
+        {
+          "path": "frontend/src/lib/weatherApi.ts",
+          "operation": "modify",
+          "description": "Align weather/geocoding error signaling with the Live Monitoring page’s UX needs: ensure thrown errors remain consistent and user-actionable (e.g., distinguish 'City not found' vs provider temporarily unavailable), so the page can present clear error states and recovery actions without masking successful results."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire /monitoring to render the LiveMonitoringPage (ensure Live Monitoring navigation to /monitoring matches acceptance criteria) while keeping existing routes intact and avoiding unrelated navigation changes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Replace the global footer caffeine.ai branding text/link with the specified Binary Biryani / Arya College of Engineering and IT text, preserving other footer elements.",
+      "acceptanceCriteria": [
+        "The footer no longer contains 'caffeine.ai' or links to https://caffeine.ai.",
+        "The footer displays exactly: 'Developed by Binary Biryani, Arya College of Engineering and IT' (English, with this capitalization).",
+        "No other footer elements (e.g., GitHub icon/link) are removed unless required to remove the caffeine.ai branding."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Update the footer branding: remove the 'Built with ❤️ using' + caffeine.ai link entirely and replace it with exactly 'Developed by Binary Biryani, Arya College of Engineering and IT', keeping other footer elements (including the GitHub icon/link) unchanged."
+        }
+      ]
+    }
+  ]
+}

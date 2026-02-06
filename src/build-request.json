@@ -1,0 +1,69 @@
+{
+  "kind": "build_request",
+  "title": "Fix Live Monitoring page reliability and update footer branding",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Fix the Live Monitoring page so the map and weather markers load and update reliably, and ensure failures (Leaflet load errors, weather provider errors, geocoding failures) are handled with clear user-visible error states and recovery actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "live monitoring not working properly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to /monitoring consistently renders the Leaflet map without a blank/empty map container when the Leaflet script and CSS load successfully.",
+        "If the Leaflet script fails to load, the page shows the existing 'Map Loading Error' state and does not remain stuck in a loading state.",
+        "Initial monitored cities (e.g., Jaipur/Delhi/Mumbai/Udaipur/Jodhpur/Kota) populate the sidebar and render corresponding markers when weather API calls succeed.",
+        "If some initial weather fetches fail, the page still renders the map and shows the successfully fetched locations; failures do not prevent successful locations from displaying.",
+        "If all initial weather fetches fail, show an actionable error message (in-page and/or toast) that indicates weather data could not be loaded and the user can retry via the refresh control.",
+        "The Refresh button updates weather data for all currently monitored locations and updates the 'Last updated' timestamp when at least one location refresh succeeds.",
+        "Searching for a city and pressing Enter or clicking the search button adds the city to monitoring when geocoding + weather fetch succeed, and shows a clear error message when the city cannot be found."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Update the global footer branding by removing the 'Built with ❤️ using caffeine.ai' text/link and replacing it with the text: 'Developed by Binary Biryani, Arya College of Engineering and IT'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "remove the made with caffein.ai from the footer and type developed by Binary biryani \nArya collage of engineering and it."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The footer no longer contains 'caffeine.ai' or links to https://caffeine.ai.",
+        "The footer displays exactly: 'Developed by Binary Biryani, Arya College of Engineering and IT' (English, with this capitalization).",
+        "No other footer elements (e.g., GitHub icon/link) are removed unless required to remove the caffeine.ai branding."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under frontend/src/components/ui are read-only and must not be edited directly; compose them instead.",
+    "Do not edit any paths listed in frontend.immutablePaths in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Do not introduce new map tile providers or require paid/API-key weather services as part of this change.",
+    "Do not redesign unrelated pages or change navigation routes beyond what is necessary to fix Live Monitoring and update the footer text."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

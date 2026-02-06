@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Weather live monitoring page/map will be built using the best available free (or free-tier) APIs, and add runtime switching between free weather sources; also fix the Weather Forecast section API integration.",
+  "architectural_notes": [
+    "Select and integrate free/free-tier APIs for: weather data, map tiles, and (if needed) geocoding; document which providers are used and where keys/config are set.",
+    "Add a runtime-selectable weather provider (e.g., via config/UI toggle) with a common normalized interface so the app can switch free weather data sources without code changes."
+  ],
+  "known_issues": [
+    "Weather Forecast section API integration is not working; investigate and fix the forecast data fetch/handling so the page renders correctly.",
+    "Live Monitoring page/map is not working properly; investigate and fix the live monitoring functionality."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-replace-all-openweathermap-usage-including-the-hardcoded-demo-api-key-with-best-available-free-free-tier-apis-that-do-not-require-an-api-key-by-default-use-open-meteo-for-weather-data-and-open-meteo-geocoding-or-nominatim-as-fallback-for-city-lat-lon-lookups",
+      "title": "Replace all OpenWeatherMap usage (including the hardcoded demo API key) with best available free/free-tier APIs that do not require an API key by default: use Open-Meteo for weather data and Open-Meteo Geocoding (or Nominatim as fallback) for city->lat/lon lookups.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-live-monitoring-map-page-to-fetch-real-time-weather-for-markers-using-the-new-free-free-tier-apis-open-meteo-geocoding-and-remove-simulated-fallback-weather-generation-except-as-an-explicit-clearly-labeled-last-resort-error-state",
+      "title": "Update the Live Monitoring map page to fetch real-time weather for markers using the new free/free-tier APIs (Open-Meteo + geocoding) and remove simulated fallback weather generation except as an explicit, clearly-labeled last-resort error state.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-map-tiles-remain-based-on-best-free-map-tile-sources-openstreetmap-standard-tiles-are-acceptable-and-add-a-clear-attribution-line-in-the-map-ui-consistent-with-provider-requirements",
+      "title": "Ensure map tiles remain based on best free map tile sources (OpenStreetMap standard tiles are acceptable) and add a clear attribution line in the map UI consistent with provider requirements.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-small-centralized-frontend-api-layer-for-weather-geocoding-calls-used-by-both-usequeries-ts-and-livemonitoringpage-tsx-with-consistent-response-normalization-temperature-humidity-rainfall-precipitation-wind-speed-and-consistent-error-handling",
+      "title": "Create a small, centralized frontend API layer for weather + geocoding calls (used by both `useQueries.ts` and `LiveMonitoringPage.tsx`) with consistent response normalization (temperature, humidity, rainfall/precipitation, wind speed) and consistent error handling.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-across-the-app-colors-typography-surface-styles-appropriate-for-a-weather-monitoring-dashboard-avoiding-a-blue-purple-dominant-palette",
+      "title": "Apply a coherent visual theme across the app (colors, typography, surface styles) appropriate for a weather/monitoring dashboard, avoiding a blue/purple-dominant palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-missing-generated-static-image-asset-referenced-by-the-weather-forecast-page-so-it-renders-correctly-when-rainfall-is-detected",
+      "title": "Add the missing generated static image asset referenced by the Weather Forecast page so it renders correctly when rainfall is detected.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-weather-forecast-page-so-it-reliably-loads-current-weather-data-even-when-the-backend-actor-is-unavailable-and-ensure-user-visible-errors-are-accurate-and-actionable",
+      "title": "Fix the Weather Forecast page so it reliably loads current weather data even when the backend actor is unavailable, and ensure user-visible errors are accurate and actionable.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-runtime-switching-so-users-can-choose-which-free-weather-source-to-use-at-runtime-for-current-weather-requests-used-by-weather-forecast-and-live-monitoring-where-applicable-with-a-safe-default-provider-and-graceful-fallback-behavior",
+      "title": "Add runtime switching so users can choose which free weather source to use at runtime for current-weather requests (used by Weather Forecast and Live Monitoring where applicable), with a safe default provider and graceful fallback behavior.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-live-monitoring-page-so-the-map-and-weather-markers-load-and-update-reliably-and-ensure-failures-leaflet-load-errors-weather-provider-errors-geocoding-failures-are-handled-with-clear-user-visible-error-states-and-recovery-actions",
+      "title": "Fix the Live Monitoring page so the map and weather markers load and update reliably, and ensure failures (Leaflet load errors, weather provider errors, geocoding failures) are handled with clear user-visible error states and recovery actions.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-global-footer-branding-by-removing-the-built-with-using-caffeine-ai-text-link-and-replacing-it-with-the-text-developed-by-binary-biryani-arya-college-of-engineering-and-it",
+      "title": "Update the global footer branding by removing the 'Built with ❤️ using caffeine.ai' text/link and replacing it with the text: 'Developed by Binary Biryani, Arya College of Engineering and IT'.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Use the best available free/free-tier APIs for the weather live monitoring map (data sources, geocoding, map tiles, etc.).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add runtime API switching to choose which free weather source to use at runtime.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Update footer branding: remove 'Made with caffein.ai' and replace with 'Developed by Binary Biryani, Arya College of Engineering and IT'.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Fix Live Monitoring page/map not working properly (investigate and resolve runtime/API/data/render issues).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Switch weather + geocoding to best free-tier APIs (no hardcoded keys) across the app",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
